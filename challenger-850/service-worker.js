@@ -1,5 +1,5 @@
 const PREFIX='cl850-fuel-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v3.11';
+const CACHE=PREFIX+'v3.11-r2';
 const base=self.registration.scope;
 const urls=['./','./index.html','./manifest.webmanifest'].map(p=>new URL(p,base).href);
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(urls.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting();})());});
